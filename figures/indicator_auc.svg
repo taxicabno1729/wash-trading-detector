@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="900" height="480" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Wash-window detection: held-out AUC (test = 2026-12-23..24)</text>
+<text x="24" y="58" font-size="12" fill="#64748b">Real Binance Vision trades + synthetic wash episodes (window label). Indicators oriented by the train-split direction; composite is train-fitted.</text>
+<line x1="265.0" y1="86" x2="265.0" y2="440" stroke="#e2e8f0" stroke-width="1"/>
+<text x="265.0" y="458" font-size="11" fill="#64748b" text-anchor="middle">0.5</text>
+<line x1="374.0" y1="86" x2="374.0" y2="440" stroke="#e2e8f0" stroke-width="1"/>
+<text x="374.0" y="458" font-size="11" fill="#64748b" text-anchor="middle">0.6</text>
+<line x1="483.0" y1="86" x2="483.0" y2="440" stroke="#e2e8f0" stroke-width="1"/>
+<text x="483.0" y="458" font-size="11" fill="#64748b" text-anchor="middle">0.7</text>
+<line x1="592.0" y1="86" x2="592.0" y2="440" stroke="#e2e8f0" stroke-width="1"/>
+<text x="592.0" y="458" font-size="11" fill="#64748b" text-anchor="middle">0.8</text>
+<line x1="701.0" y1="86" x2="701.0" y2="440" stroke="#e2e8f0" stroke-width="1"/>
+<text x="701.0" y="458" font-size="11" fill="#64748b" text-anchor="middle">0.9</text>
+<line x1="810.0" y1="86" x2="810.0" y2="440" stroke="#e2e8f0" stroke-width="1"/>
+<text x="810.0" y="458" font-size="11" fill="#64748b" text-anchor="middle">1.0</text>
+<text x="537.5" y="474" font-size="11" fill="#64748b" text-anchor="middle">AUC oriented by train-split direction (chance = 0.50)</text>
+<text x="255" y="113" font-size="12" fill="#1e293b" text-anchor="end">Composite (logistic)</text>
+<rect x="265" y="101" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="101" width="432.3" height="17" rx="3" fill="#2563eb"/>
+<text x="818" y="113" font-size="12" fill="#0f172a" font-weight="700">0.897  test ROC-AUC</text>
+<text x="255" y="147" font-size="12" fill="#1e293b" text-anchor="end">self match rate</text>
+<rect x="265" y="135" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="135" width="393.6" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="147" font-size="12" fill="#334155">0.861  higher</text>
+<text x="255" y="181" font-size="12" fill="#1e293b" text-anchor="end">round lot share</text>
+<rect x="265" y="169" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="169" width="375.0" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="181" font-size="12" fill="#334155">0.844  higher</text>
+<text x="255" y="215" font-size="12" fill="#1e293b" text-anchor="end">size entropy</text>
+<rect x="265" y="203" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="203" width="195.5" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="215" font-size="12" fill="#334155">0.679  lower</text>
+<text x="255" y="249" font-size="12" fill="#1e293b" text-anchor="end">benford mad</text>
+<rect x="265" y="237" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="237" width="144.5" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="249" font-size="12" fill="#334155">0.633  higher</text>
+<text x="255" y="283" font-size="12" fill="#1e293b" text-anchor="end">duplicate size share</text>
+<rect x="265" y="271" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="271" width="132.7" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="283" font-size="12" fill="#334155">0.622  higher</text>
+<text x="255" y="317" font-size="12" fill="#1e293b" text-anchor="end">flow price decoupling</text>
+<rect x="265" y="305" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="305" width="103.7" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="317" font-size="12" fill="#334155">0.595  lower</text>
+<text x="255" y="351" font-size="12" fill="#1e293b" text-anchor="end">benford chi2</text>
+<rect x="265" y="339" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="339" width="63.3" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="351" font-size="12" fill="#334155">0.558  higher</text>
+<text x="255" y="385" font-size="12" fill="#1e293b" text-anchor="end">ofi abs</text>
+<rect x="265" y="373" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<rect x="265" y="373" width="1.9" height="17" rx="3" fill="#0d9488"/>
+<text x="818" y="385" font-size="12" fill="#334155">0.502  lower</text>
+<text x="255" y="419" font-size="12" fill="#1e293b" text-anchor="end">volume price ratio</text>
+<rect x="265" y="407" width="545" height="17" rx="3" fill="#f1f5f9"/>
+<text x="818" y="419" font-size="12" fill="#334155">0.465  higher</text>
+</svg>

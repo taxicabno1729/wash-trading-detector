@@ -1,0 +1,636 @@
+{
+  "config": {
+    "seed": 25,
+    "source": "Binance Vision spot daily aggTrades (public, keyless)",
+    "snapshot": "data/trades_snapshot.csv.gz",
+    "injection_manifest": "data/injection_manifest.json",
+    "seed_injection": 25,
+    "split": "time-based: train dates <= 2026-12-22, test dates 2026-12-23..24",
+    "train_end_date": "2026-12-22",
+    "target_fpr_for_secondary_threshold": 0.05,
+    "indicator_orientation": "test AUC oriented by the direction (higher/lower in wash) observed on train",
+    "composite": "logistic regression on fixed transforms fitted on train; thresholds chosen on train only"
+  },
+  "dataset": {
+    "pairs": [
+      "ADAUSDT",
+      "LINKUSDT",
+      "SOLUSDT"
+    ],
+    "windows": 360,
+    "windows_per_pair": {
+      "ADAUSDT": 120,
+      "LINKUSDT": 120,
+      "SOLUSDT": 120
+    },
+    "date_range": [
+      "2026-12-20",
+      "2026-12-24"
+    ],
+    "real_trades": 929554,
+    "injected_trades": 33026,
+    "windows_injected": 129,
+    "injected_rate": 0.3583,
+    "tiers": {
+      "heavy": 70,
+      "light": 59
+    },
+    "episodes": 465,
+    "injection_probability": 0.35,
+    "light_probability_given_injected": 0.45,
+    "tier_params": {
+      "light": {
+        "trade_share": [
+          0.03,
+          0.08
+        ],
+        "volume_share": [
+          0.05,
+          0.12
+        ],
+        "episodes": [
+          2,
+          4
+        ]
+      },
+      "heavy": {
+        "trade_share": [
+          0.1,
+          0.25
+        ],
+        "volume_share": [
+          0.1,
+          0.3
+        ],
+        "episodes": [
+          3,
+          6
+        ]
+      }
+    },
+    "realized_trade_share_by_tier": {
+      "light": [
+        0.0326,
+        0.0777
+      ],
+      "heavy": [
+        0.1027,
+        0.2418
+      ]
+    },
+    "realized_volume_share_by_tier": {
+      "light": [
+        0.0426,
+        0.1451
+      ],
+      "heavy": [
+        0.0894,
+        0.3609
+      ]
+    },
+    "episode_design": "constant price = prevailing real trade price at episode start; constant round-lot qty per episode; alternating/balanced buy and sell taker sides; 1-4 s spacing; episodes designed not to move price"
+  },
+  "split": {
+    "train": {
+      "dates": [
+        "2026-12-20",
+        "2026-12-22"
+      ],
+      "windows": 216,
+      "injected": 79,
+      "injected_rate": 0.3657
+    },
+    "test": {
+      "dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "windows": 144,
+      "injected": 50,
+      "injected_rate": 0.3472
+    }
+  },
+  "indicators": {
+    "benford_chi2": {
+      "description": "First-digit Benford chi-square on trade quantities (higher = worse Benford fit)",
+      "train_auc": 0.5635,
+      "test_auc": 0.5581,
+      "direction_from_train": "higher_in_wash",
+      "test_auc_oriented": 0.5581,
+      "train_median_clean": 225.1037,
+      "train_median_injected": 313.77935,
+      "test_median_clean": 263.795785,
+      "test_median_injected": 326.732795
+    },
+    "benford_mad": {
+      "description": "First-digit Benford mean absolute deviation (higher = worse fit)",
+      "train_auc": 0.6031,
+      "test_auc": 0.6326,
+      "direction_from_train": "higher_in_wash",
+      "test_auc_oriented": 0.6326,
+      "train_median_clean": 0.026417,
+      "train_median_injected": 0.034484,
+      "test_median_clean": 0.029777,
+      "test_median_injected": 0.038105
+    },
+    "round_lot_share": {
+      "description": "Share of quantities equal to m*10^k with m in {1, 2, 2.5, 5}",
+      "train_auc": 0.9624,
+      "test_auc": 0.844,
+      "direction_from_train": "higher_in_wash",
+      "test_auc_oriented": 0.844,
+      "train_median_clean": 0.018213,
+      "train_median_injected": 0.121484,
+      "test_median_clean": 0.015723,
+      "test_median_injected": 0.126464
+    },
+    "size_entropy": {
+      "description": "Normalized Shannon entropy of trade sizes (0..1)",
+      "train_auc": 0.3398,
+      "test_auc": 0.3206,
+      "direction_from_train": "lower_in_wash",
+      "test_auc_oriented": 0.6794,
+      "train_median_clean": 0.852323,
+      "train_median_injected": 0.796894,
+      "test_median_clean": 0.828536,
+      "test_median_injected": 0.768958
+    },
+    "duplicate_size_share": {
+      "description": "Share of trades in size values occurring at least 5 times in the hour",
+      "train_auc": 0.6122,
+      "test_auc": 0.6217,
+      "direction_from_train": "higher_in_wash",
+      "test_auc_oriented": 0.6217,
+      "train_median_clean": 0.304113,
+      "train_median_injected": 0.366972,
+      "test_median_clean": 0.329405,
+      "test_median_injected": 0.392592
+    },
+    "self_match_rate": {
+      "description": "Adjacent opposite-side same-size trades within 2 s, per adjacent pair",
+      "train_auc": 0.7922,
+      "test_auc": 0.8611,
+      "direction_from_train": "higher_in_wash",
+      "test_auc_oriented": 0.8611,
+      "train_median_clean": 0.001222,
+      "train_median_injected": 0.009897,
+      "test_median_clean": 0.000897,
+      "test_median_injected": 0.009038
+    },
+    "volume_price_ratio": {
+      "description": "Hourly quote volume / (|log return| + 0.002); pair-normalized by train median in the model",
+      "train_auc": 0.5158,
+      "test_auc": 0.4653,
+      "direction_from_train": "higher_in_wash",
+      "test_auc_oriented": 0.4653,
+      "train_median_clean": 110393550.0,
+      "train_median_injected": 99042401.0,
+      "test_median_clean": 123394965.0,
+      "test_median_injected": 99437178.0
+    },
+    "ofi_abs": {
+      "description": "|taker-buy quote volume - taker-sell quote volume| / total quote volume",
+      "train_auc": 0.4808,
+      "test_auc": 0.4983,
+      "direction_from_train": "lower_in_wash",
+      "test_auc_oriented": 0.5017,
+      "train_median_clean": 0.115824,
+      "train_median_injected": 0.09855,
+      "test_median_clean": 0.08223,
+      "test_median_injected": 0.08598
+    },
+    "flow_price_decoupling": {
+      "description": "(1 - |ofi|) * (1 - min(1, |return| / 0.01)): balanced flow with a flat price",
+      "train_auc": 0.4357,
+      "test_auc": 0.4049,
+      "direction_from_train": "lower_in_wash",
+      "test_auc_oriented": 0.5951,
+      "train_median_clean": 0.551632,
+      "train_median_injected": 0.48623,
+      "test_median_clean": 0.56251,
+      "test_median_injected": 0.486149
+    }
+  },
+  "indicator_order": [
+    "benford_chi2",
+    "benford_mad",
+    "round_lot_share",
+    "size_entropy",
+    "duplicate_size_share",
+    "self_match_rate",
+    "volume_price_ratio",
+    "ofi_abs",
+    "flow_price_decoupling"
+  ],
+  "best_single_indicator": {
+    "name": "round_lot_share",
+    "selection": "max oriented train AUC among single indicators",
+    "train_auc_oriented": 0.9624,
+    "test_auc_oriented": 0.844
+  },
+  "composite": {
+    "type": "logistic_regression (sklearn, C=1.0, standardized transformed features)",
+    "features": [
+      "benford_chi2_log",
+      "benford_mad_log",
+      "round_lot_share_log",
+      "size_entropy",
+      "duplicate_size_share_log",
+      "self_match_rate_log",
+      "volume_price_ratio_rel_log",
+      "ofi_abs",
+      "flow_price_decoupling"
+    ],
+    "feature_transforms": {
+      "benford_chi2_log": "log1p(benford_chi2)",
+      "benford_mad_log": "log1p(benford_mad * 100)",
+      "round_lot_share_log": "log1p(round_lot_share * 100)",
+      "size_entropy": "size_entropy (already in [0,1])",
+      "duplicate_size_share_log": "log1p(duplicate_size_share * 100)",
+      "self_match_rate_log": "log1p(self_match_rate * 1000)",
+      "volume_price_ratio_rel_log": "log1p(volume_price_ratio / train per-pair median)",
+      "ofi_abs": "abs(ofi) as-is",
+      "flow_price_decoupling": "(1-|ofi|)*(1-min(1,|return|/0.01)) as-is"
+    },
+    "pair_volume_medians_train": {
+      "ADAUSDT": 73523490.0,
+      "LINKUSDT": 51211879.0,
+      "SOLUSDT": 854037230.0
+    },
+    "coefficients": {
+      "benford_chi2_log": -1.693,
+      "benford_mad_log": 0.3235,
+      "round_lot_share_log": 2.8358,
+      "size_entropy": 0.0392,
+      "duplicate_size_share_log": 0.861,
+      "self_match_rate_log": 0.536,
+      "volume_price_ratio_rel_log": 0.512,
+      "ofi_abs": -0.1782,
+      "flow_price_decoupling": -0.8173
+    },
+    "intercept": -1.1666,
+    "threshold_rules": {
+      "f1_train": "F1-optimal on train windows (2026-12-20..22)",
+      "train_fpr5": "95th percentile of train clean-window scores (5% FPR target)",
+      "train_fpr1": "99th percentile of train clean-window scores (1% FPR target)"
+    },
+    "train": {
+      "roc_auc": 0.9808,
+      "pr_auc": 0.9599,
+      "thresholds": {
+        "f1_train": 0.403344,
+        "train_fpr5": 0.504419,
+        "train_fpr1": 0.921931
+      },
+      "f1_train": {
+        "threshold": 0.403344,
+        "tp": 76,
+        "fp": 8,
+        "fn": 3,
+        "tn": 129,
+        "precision": 0.9048,
+        "recall": 0.962,
+        "f1": 0.9325,
+        "fpr": 0.0584,
+        "alerts": 84,
+        "alert_rate": 0.3889
+      },
+      "train_fpr5": {
+        "threshold": 0.504419,
+        "tp": 73,
+        "fp": 7,
+        "fn": 6,
+        "tn": 130,
+        "precision": 0.9125,
+        "recall": 0.9241,
+        "f1": 0.9182,
+        "fpr": 0.0511,
+        "alerts": 80,
+        "alert_rate": 0.3704
+      },
+      "train_fpr1": {
+        "threshold": 0.921931,
+        "tp": 38,
+        "fp": 2,
+        "fn": 41,
+        "tn": 135,
+        "precision": 0.95,
+        "recall": 0.481,
+        "f1": 0.6387,
+        "fpr": 0.0146,
+        "alerts": 40,
+        "alert_rate": 0.1852
+      }
+    },
+    "test": {
+      "roc_auc": 0.8966,
+      "pr_auc": 0.7694,
+      "thresholds": {
+        "f1_train": 0.403344,
+        "train_fpr5": 0.504419,
+        "train_fpr1": 0.921931
+      },
+      "f1_train": {
+        "threshold": 0.403344,
+        "tp": 49,
+        "fp": 21,
+        "fn": 1,
+        "tn": 73,
+        "precision": 0.7,
+        "recall": 0.98,
+        "f1": 0.8167,
+        "fpr": 0.2234,
+        "alerts": 70,
+        "alert_rate": 0.4861
+      },
+      "train_fpr5": {
+        "threshold": 0.504419,
+        "tp": 49,
+        "fp": 21,
+        "fn": 1,
+        "tn": 73,
+        "precision": 0.7,
+        "recall": 0.98,
+        "f1": 0.8167,
+        "fpr": 0.2234,
+        "alerts": 70,
+        "alert_rate": 0.4861
+      },
+      "train_fpr1": {
+        "threshold": 0.921931,
+        "tp": 30,
+        "fp": 10,
+        "fn": 20,
+        "tn": 84,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "fpr": 0.1064,
+        "alerts": 40,
+        "alert_rate": 0.2778
+      }
+    }
+  },
+  "test_by_intensity_at_f1": {
+    "light": {
+      "n": 22,
+      "flagged": 21,
+      "rate": 0.9545,
+      "label": "recall"
+    },
+    "heavy": {
+      "n": 28,
+      "flagged": 28,
+      "rate": 1.0,
+      "label": "recall"
+    },
+    "clean": {
+      "n": 94,
+      "flagged": 21,
+      "rate": 0.2234,
+      "label": "false_positive_rate"
+    }
+  },
+  "test_by_pair_at_f1": {
+    "ADAUSDT": {
+      "windows": 48,
+      "injected": 20,
+      "recall": 0.95,
+      "fpr": 0.25
+    },
+    "LINKUSDT": {
+      "windows": 48,
+      "injected": 15,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "SOLUSDT": {
+      "windows": 48,
+      "injected": 15,
+      "recall": 1.0,
+      "fpr": 0.4242
+    }
+  },
+  "error_analysis": {
+    "primary_threshold": 0.403344,
+    "train_false_positives": 8,
+    "test_false_negatives": 1,
+    "test_false_positives": 21,
+    "false_negatives": [
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T03:00:00Z",
+        "injection_intensity": "light",
+        "score": 0.1415,
+        "injection_trade_share": 0.0507,
+        "injection_volume_share": 0.0629
+      }
+    ],
+    "false_positives": [
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T02:00:00Z",
+        "score": 0.5385,
+        "round_lot_share": 0.1106,
+        "self_match_rate": 0.0008,
+        "benford_chi2": 1537.4,
+        "volume_price_ratio_rel": 5.39
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T09:00:00Z",
+        "score": 0.9204,
+        "round_lot_share": 0.2184,
+        "self_match_rate": 0.0014,
+        "benford_chi2": 643.65,
+        "volume_price_ratio_rel": 1.35
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T10:00:00Z",
+        "score": 0.8864,
+        "round_lot_share": 0.1963,
+        "self_match_rate": 0.0017,
+        "benford_chi2": 655.54,
+        "volume_price_ratio_rel": 1.26
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T11:00:00Z",
+        "score": 0.8438,
+        "round_lot_share": 0.1579,
+        "self_match_rate": 0.0014,
+        "benford_chi2": 459.5,
+        "volume_price_ratio_rel": 1.07
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T12:00:00Z",
+        "score": 0.5572,
+        "round_lot_share": 0.0859,
+        "self_match_rate": 0.0,
+        "benford_chi2": 167.98,
+        "volume_price_ratio_rel": 2.52
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T16:00:00Z",
+        "score": 0.6419,
+        "round_lot_share": 0.0899,
+        "self_match_rate": 0.0107,
+        "benford_chi2": 459.83,
+        "volume_price_ratio_rel": 1.59
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T17:00:00Z",
+        "score": 0.7419,
+        "round_lot_share": 0.1082,
+        "self_match_rate": 0.0,
+        "benford_chi2": 384.22,
+        "volume_price_ratio_rel": 0.76
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T20:00:00Z",
+        "score": 0.9211,
+        "round_lot_share": 0.1919,
+        "self_match_rate": 0.0008,
+        "benford_chi2": 1181.73,
+        "volume_price_ratio_rel": 2.78
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-23T21:00:00Z",
+        "score": 0.7751,
+        "round_lot_share": 0.1264,
+        "self_match_rate": 0.0,
+        "benford_chi2": 996.22,
+        "volume_price_ratio_rel": 1.72
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-24T02:00:00Z",
+        "score": 0.9823,
+        "round_lot_share": 0.4205,
+        "self_match_rate": 0.0019,
+        "benford_chi2": 1966.15,
+        "volume_price_ratio_rel": 1.96
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-24T03:00:00Z",
+        "score": 0.9667,
+        "round_lot_share": 0.2966,
+        "self_match_rate": 0.0006,
+        "benford_chi2": 975.43,
+        "volume_price_ratio_rel": 2.56
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-24T04:00:00Z",
+        "score": 0.9753,
+        "round_lot_share": 0.3227,
+        "self_match_rate": 0.002,
+        "benford_chi2": 1129.28,
+        "volume_price_ratio_rel": 2.01
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T10:00:00Z",
+        "score": 0.9963,
+        "round_lot_share": 0.2245,
+        "self_match_rate": 0.0128,
+        "benford_chi2": 85.07,
+        "volume_price_ratio_rel": 1.33
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T11:00:00Z",
+        "score": 0.9907,
+        "round_lot_share": 0.1866,
+        "self_match_rate": 0.0055,
+        "benford_chi2": 70.17,
+        "volume_price_ratio_rel": 1.64
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T12:00:00Z",
+        "score": 0.9926,
+        "round_lot_share": 0.2531,
+        "self_match_rate": 0.0,
+        "benford_chi2": 97.48,
+        "volume_price_ratio_rel": 2.64
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T14:00:00Z",
+        "score": 0.9943,
+        "round_lot_share": 0.2333,
+        "self_match_rate": 0.0023,
+        "benford_chi2": 278.99,
+        "volume_price_ratio_rel": 1.76
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T16:00:00Z",
+        "score": 0.9863,
+        "round_lot_share": 0.1783,
+        "self_match_rate": 0.0019,
+        "benford_chi2": 169.51,
+        "volume_price_ratio_rel": 3.6
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T17:00:00Z",
+        "score": 0.9906,
+        "round_lot_share": 0.2601,
+        "self_match_rate": 0.0,
+        "benford_chi2": 192.86,
+        "volume_price_ratio_rel": 1.29
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-24T17:00:00Z",
+        "score": 0.8216,
+        "round_lot_share": 0.1346,
+        "self_match_rate": 0.0019,
+        "benford_chi2": 832.89,
+        "volume_price_ratio_rel": 1.49
+      },
+      {
+        "pair": "ADAUSDT",
+        "window_start": "2026-12-24T18:00:00Z",
+        "score": 0.9937,
+        "round_lot_share": 0.1822,
+        "self_match_rate": 0.0042,
+        "benford_chi2": 258.18,
+        "volume_price_ratio_rel": 0.98
+      },
+      {
+        "pair": "SOLUSDT",
+        "window_start": "2026-12-24T22:00:00Z",
+        "score": 0.6166,
+        "round_lot_share": 0.1192,
+        "self_match_rate": 0.0005,
+        "benford_chi2": 2264.34,
+        "volume_price_ratio_rel": 1.27
+      }
+    ]
+  },
+  "chart": {
+    "path": "figures/indicator_auc.svg",
+    "rows": 10,
+    "width": 900,
+    "height": 480
+  },
+  "caveats": [
+    "Labels describe synthetic wash episodes injected into real trades, not proven market manipulation.",
+    "Injected episodes use round-lot quantities, balanced alternating sides, 1-4 s spacing and a constant price by design; real wash trading may differ, so AUCs are optimistic and indicator rankings are specific to this injection model.",
+    "Two intensity tiers exist (light 45%, heavy 55% of injected windows); recall is reported by tier because light episodes are much harder.",
+    "Benford's law assumes naturally occurring unconstrained numbers; exchange lot sizes, tick sizes and prices constrain trade quantities, so clean windows already deviate strongly from Benford (chi-square baseline is large).",
+    "volume_price_ratio has a 20 bps return floor in the denominator and is noisy when the hourly return is near zero; it is pair-normalized using train medians only.",
+    "Held-out test is small: 144 windows (3 pairs x 2 days) with ~52 injected; AUC and F1 have wide uncertainty and a single seed is used.",
+    "Windows are hourly and pair-level; wash episodes spanning hours or coordinated across pairs are outside this scope."
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "source": "Binance Vision spot daily aggTrades (public, keyless)",
+  "url_template": "https://data.binance.vision/data/spot/daily/aggTrades/{pair}/{pair}-aggTrades-{day}.zip",
+  "pairs": [
+    "SOLUSDT",
+    "ADAUSDT",
+    "LINKUSDT"
+  ],
+  "dates": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+  ],
+  "normalization": {
+    "ts_ms": "transact_time // 1000",
+    "taker_buy": "1 if is_buyer_maker == False else 0",
+    "dropped": [
+      "agg_trade_id",
+      "first_trade_id",
+      "last_trade_id",
+      "is_best_match"
+    ],
+    "note": "price and qty are the exchange-reported trade price and base quantity"
+  },
+  "files": [
+    {
+      "pair": "SOLUSDT",
+      "date": "2026-12-20",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2026-12-20.zip",
+      "rows": 101313,
+      "zip_bytes": 1793082,
+      "zip_sha256": "8778dd1a86c3825ee46b2da90cf94f15b00d697ce38f7d05af42d67cc8379be8"
+    },
+    {
+      "pair": "ADAUSDT",
+      "date": "2026-12-20",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/ADAUSDT/ADAUSDT-aggTrades-2026-12-20.zip",
+      "rows": 14949,
+      "zip_bytes": 271882,
+      "zip_sha256": "b08e6f22f0e6ef0048c85e61e4f44a014c7541fa4160e9ea17d308d6db01d1aa"
+    },
+    {
+      "pair": "LINKUSDT",
+      "date": "2026-12-20",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/LINKUSDT/LINKUSDT-aggTrades-2026-12-20.zip",
+      "rows": 41192,
+      "zip_bytes": 692875,
+      "zip_sha256": "33858eae106abd6e8f715cd2830838bb6fd95f7015a58c32b23dd64fe50fa9c0"
+    },
+    {
+      "pair": "SOLUSDT",
+      "date": "2026-12-21",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2026-12-21.zip",
+      "rows": 99492,
+      "zip_bytes": 1752638,
+      "zip_sha256": "ec44d99578c244f521ed9f10b28faa0194e14abcb1d31e636f2694ada7d73b9f"
+    },
+    {
+      "pair": "ADAUSDT",
+      "date": "2026-12-21",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/ADAUSDT/ADAUSDT-aggTrades-2026-12-21.zip",
+      "rows": 14405,
+      "zip_bytes": 256208,
+      "zip_sha256": "f7d8897f44d33c2f9d7752e97abcffa0c8ce2a321c5b7f85ee73f1ce40cb95ab"
+    },
+    {
+      "pair": "LINKUSDT",
+      "date": "2026-12-21",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/LINKUSDT/LINKUSDT-aggTrades-2026-12-21.zip",
+      "rows": 38145,
+      "zip_bytes": 643211,
+      "zip_sha256": "d8967671c7ca7fc38900968466d745e645275dc94378845329d6d957110ec804"
+    },
+    {
+      "pair": "SOLUSDT",
+      "date": "2026-12-22",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2026-12-22.zip",
+      "rows": 161958,
+      "zip_bytes": 2785043,
+      "zip_sha256": "612d10b2376fab159ad648759f5cf411f13414a504b469491820c79c44215f1f"
+    },
+    {
+      "pair": "ADAUSDT",
+      "date": "2026-12-22",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/ADAUSDT/ADAUSDT-aggTrades-2026-12-22.zip",
+      "rows": 28365,
+      "zip_bytes": 507139,
+      "zip_sha256": "fe207075da20eb6d52d8fc16dddc37d38579ba89f6538c04013254de029dfea5"
+    },
+    {
+      "pair": "LINKUSDT",
+      "date": "2026-12-22",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/LINKUSDT/LINKUSDT-aggTrades-2026-12-22.zip",
+      "rows": 51065,
+      "zip_bytes": 868871,
+      "zip_sha256": "d4c992ddb6c3754c57ef0a4d0c1902d3b7ccc64785b634aa191c5684ed145f05"
+    },
+    {
+      "pair": "SOLUSDT",
+      "date": "2026-12-23",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2026-12-23.zip",
+      "rows": 118408,
+      "zip_bytes": 2101819,
+      "zip_sha256": "2450caa78eeb77d92f1642cce46396e45fdf7ffd11d5194cb6c8fb80238e928b"
+    },
+    {
+      "pair": "ADAUSDT",
+      "date": "2026-12-23",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/ADAUSDT/ADAUSDT-aggTrades-2026-12-23.zip",
+      "rows": 21240,
+      "zip_bytes": 382267,
+      "zip_sha256": "654310f9e28410c03888c2dc8d4eba0b524b86f3e2017a2aa402eb362fa99877"
+    },
+    {
+      "pair": "LINKUSDT",
+      "date": "2026-12-23",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/LINKUSDT/LINKUSDT-aggTrades-2026-12-23.zip",
+      "rows": 34362,
+      "zip_bytes": 602026,
+      "zip_sha256": "bd7c5bae890edbbf073cbd63136ae8f3f68e23098579ae179b6a1dfcc4b5377c"
+    },
+    {
+      "pair": "SOLUSDT",
+      "date": "2026-12-24",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2026-12-24.zip",
+      "rows": 132449,
+      "zip_bytes": 2331903,
+      "zip_sha256": "474784446f7f73e7e0f44befde5b02dbb36e7fc2dd4114475e6b4467ec1370f1"
+    },
+    {
+      "pair": "ADAUSDT",
+      "date": "2026-12-24",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/ADAUSDT/ADAUSDT-aggTrades-2026-12-24.zip",
+      "rows": 25607,
+      "zip_bytes": 449784,
+      "zip_sha256": "f2c668c9b1efd4f1d27485a8a2ca671fb80465d16d398f48f49f38be01cccd13"
+    },
+    {
+      "pair": "LINKUSDT",
+      "date": "2026-12-24",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/LINKUSDT/LINKUSDT-aggTrades-2026-12-24.zip",
+      "rows": 46604,
+      "zip_bytes": 804382,
+      "zip_sha256": "a2992bc82d0241c155a2a2d5ce96ac22292839765c65ca324e15e72c24a78ec2"
+    }
+  ],
+  "snapshot": {
+    "path": "data/trades_snapshot.csv.gz",
+    "rows": 929554,
+    "sha256": "9a1e0d942b864729d0741b242ac50f5ad26537b3af8e87292710352a8a47b982",
+    "gzip_bytes": 6540491
+  }
+}
